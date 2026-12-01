@@ -1,0 +1,8 @@
+_scratch/
+out/
+*.wav
+*.mp3
+*.flac
+__pycache__/
+*.pyc
+.venv/
