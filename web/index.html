@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReverseEngineerMusic — turn any song into editable tracks</title>
+<meta name="description" content="Upload a song. Get BPM, key, chords, separated stems, transcribed MIDI and a DAW project you can open and edit. Built for EDM, phonk and punk.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>ReverseEngineerMusic</h1><p>Drop a song in. Get the song back as tracks you can edit.</p></header>
+<main>
+<div class="ad-slot ad-top" data-slot="top_leaderboard" aria-label="Advertisement"></div>
+<section class="card" id="drop">
+  <h2>1 · Drop your audio</h2>
+  <p>MP3 / WAV / FLAC, up to 50 MB. Only use audio you own or are licensed to study or remix. Files are auto-deleted after 7 days.</p>
+  <input type="file" id="file" accept="audio/*">
+  <div id="fileinfo"></div>
+  <button id="analyseBtn">Analyse in my browser — instant, no upload</button>
+  <p class="muted">Instant analysis runs locally: BPM, key, chords, waveform. No upload needed.</p>
+</section>
+<section class="card"><h2>2 · What you get</h2>
+<div id="results"><p class="muted">No song analysed yet. Try one of your phonk / EDM tracks — 120–150 BPM, 4/4 works best.</p></div>
+<pre id="analysis" hidden></pre>
+</section>
+<div class="ad-slot ad-mid" data-slot="in_results" aria-label="Advertisement"></div>
+<section class="card"><h2>3 · Full reverse-engineering (stems + DAW project)</h2>
+<p>Queued job: Demucs stem separation (vocals / drums / bass / other) + melody &amp; chord MIDI + <strong>.dawproject</strong> (Bitwig / Studio One / Cubase) + <strong>.rpp</strong> (REAPER, free evaluation) + stems + MIDI in one ZIP.</p>
+<p><strong>Answer to the question everyone asks:</strong> if you supply a studio file that already has separate tracks split up, we do <em>not</em> re-separate it — we keep your tracks as-is, analyse each one, and re-export them as .dawproject + .rpp + stems + MIDI.</p>
+<button id="queueBtn" disabled>Queue full job (needs Supabase — see README)</button>
+<p class="muted">The free launch runs instant analysis in-browser. The queued Demucs worker runs on Modal / Hugging Face free credit — see <code>supabase/schema.sql</code> and <code>docs/ARCHITECTURE.md</code>.</p>
+<h3>What the output looks like</h3>
+<pre>song.zip
+├── song.dawproject   # Bitwig / Studio One / Cubase
+├── song.rpp + stems/ # REAPER — free to open, separate tracks
+├── stems/vocals.wav, drums.wav, bass.wav, other.wav
+├── song.mid          # melody + chords, tempo map
+├── project.json      # BPM, key, chords, structure
+└── README.txt        # how to import in any DAW</pre>
+</section>
+<section class="card"><h2>Built for</h2><p>EDM · drift phonk · electronic · punk. 4/4, 120–150 BPM is the sweet spot. Live / distorted punk is hardest — expect rougher stems there, and say so honestly in the UI.</p></section>
+<div class="ad-slot ad-bottom" data-slot="bottom_rectangle" aria-label="Advertisement"></div>
+</main>
+<footer><p>ReverseEngineerMusic · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="https://github.com/smabdulmueid97/ReverseEngineerMusic">GitHub</a> · MIT · Demucs (MIT code, research-use weights) · Essentia.js (AGPL) in the full build · <a href="/privacy.html">Privacy Policy</a></p></footer>
+<script src="ads-config.js"></script>
+<script src="ads.js"></script>
+<script src="app.js"></script></body></html>
