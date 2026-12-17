@@ -1,0 +1,4 @@
+# Google AdSense ads.txt — replace pub-XXXXXXXXXXXXXXXX with your real publisher ID
+# before submitting the site to AdSense, otherwise ads will not serve.
+# Format: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
